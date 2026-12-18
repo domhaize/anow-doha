@@ -1,0 +1,27 @@
+{
+  "description": "File manager node on ivry-agent-02",
+  "serverNodeType": "FILE_MANAGER",
+  "serverNodeWeightDemandStatus": "NORMAL",
+  "tags": 
+  [
+    "FileMngt"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "FTP_on_we_db",
+      "endpointType": "FTP"
+    },
+    {
+      "endpoint": "FTP_on_NAS",
+      "endpointType": "FTP"
+    },
+    {
+      "endpoint": "FTPS_on_NAS",
+      "endpointType": "FTPS"
+    }
+  ]
+}

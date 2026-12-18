@@ -1,0 +1,26 @@
+{
+  "serverNodeType": "Z_OS",
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "NoOfPrcss": 60,
+    "allowRestartFromStep": true,
+    "connectionTimeout": 60000,
+    "firstDayOfWeek": "1",
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "listenerMode": "FTP",
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180,
+    "sysoutRmqTransferTtlMs": 60000
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "ZOS_CD_endpoint",
+      "endpointType": "Z_OS"
+    }
+  ]
+}

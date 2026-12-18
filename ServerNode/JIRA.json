@@ -1,0 +1,18 @@
+{
+  "description": "Jira node",
+  "serverNodeType": "JIRA",
+  "tags": 
+  [
+    "JIRA"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "JIRA_ENDPOINT",
+      "endpointType": "JIRA"
+    }
+  ]
+}

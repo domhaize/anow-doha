@@ -1,0 +1,13 @@
+{
+  "serverNodeType": "LINUX",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "wsl_doha.remote_ssh",
+      "endpointType": "SSH"
+    }
+  ]
+}

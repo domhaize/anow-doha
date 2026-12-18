@@ -1,0 +1,33 @@
+{
+  "serverNodeType": "Z_OS",
+  "serverNodeWeightDemandStatus": "NORMAL",
+  "tags": 
+  [
+    "zOS"
+  ],
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "AgentHeartbeat": 30000,
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "diskSpaceCheckEnabled": true,
+    "firstDayOfWeek": "1",
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "listenerMode": "FTP",
+    "persistence": true,
+    "persistenceRetry": true,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "ZOS_CD_endpoint",
+      "endpointType": "Z_OS"
+    }
+  ]
+}

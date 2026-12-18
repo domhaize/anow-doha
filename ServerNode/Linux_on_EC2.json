@@ -1,0 +1,17 @@
+{
+  "serverNodeType": "LINUX",
+  "tags": 
+  [
+    "AWS"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "Linux_on_EC2_ENDPOINT",
+      "endpointType": "SSH"
+    }
+  ]
+}

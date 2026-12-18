@@ -1,0 +1,41 @@
+{
+  "description": "Rest API Node",
+  "serverNodeType": "REST_WEB_SERVICE",
+  "serverNodeWeightDemandStatus": "NORMAL",
+  "tags": 
+  [
+    "API"
+  ],
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "AgentHeartbeat": 30000,
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "diskSpaceCheckEnabled": true,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "persistence": true,
+    "persistenceRetry": true,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "REST-API-Anow-Ivry",
+      "endpointType": "REST_WEB_SERVICE"
+    },
+    {
+      "endpoint": "CHATGPT_endpoint",
+      "endpointType": "REST_WEB_SERVICE"
+    },
+    {
+      "endpoint": "windy.com_endpoint",
+      "endpointType": "REST_WEB_SERVICE"
+    }
+  ]
+}

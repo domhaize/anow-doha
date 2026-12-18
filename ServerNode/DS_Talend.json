@@ -1,0 +1,14 @@
+{
+  "description": "Trial  - till 10.09",
+  "serverNodeType": "TALEND",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "DS_Talend_EP",
+      "endpointType": "TALEND"
+    }
+  ]
+}

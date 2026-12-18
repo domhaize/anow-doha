@@ -1,0 +1,23 @@
+{
+  "description": "OS node on windows 2019 server",
+  "serverNodeType": "WINDOWS",
+  "tags": 
+  [
+    "Shell"
+  ],
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "AgentHeartbeat": 30000,
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "persistenceRetryDelay": 5000,
+    "pythonCmd": "C:\\Python3\\python.exe",
+    "sysoutMaxAgeInDays": 180
+  },
+  "customFieldValues": {
+  }
+}

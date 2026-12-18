@@ -1,0 +1,21 @@
+{
+  "serverNodeType": "AWS",
+  "serverNodeWeightDemandStatus": "NORMAL",
+  "tags": 
+  [
+    "AWS"
+  ],
+  "totalWeightCapacity": 50,
+  "endpoints": 
+  [
+    {
+      "defaultEndpoint": true,
+      "endpoint": "Amazon_Web_Service_DOHA_ENDPOINT",
+      "endpointType": "AWS"
+    },
+    {
+      "endpoint": "AWS_ENDPOINT",
+      "endpointType": "AWS"
+    }
+  ]
+}

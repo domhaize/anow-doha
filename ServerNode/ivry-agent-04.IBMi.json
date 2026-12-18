@@ -1,0 +1,20 @@
+{
+  "description": "IBMi Node",
+  "folder": "IBMi",
+  "serverNodeType": "AS400",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "IBMi_endpoint",
+      "endpointType": "AS400"
+    },
+    {
+      "defaultEndpoint": true,
+      "endpoint": "IBMi_pub400",
+      "endpointType": "AS400"
+    }
+  ]
+}

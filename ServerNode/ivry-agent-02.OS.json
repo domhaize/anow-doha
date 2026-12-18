@@ -1,0 +1,27 @@
+{
+  "parent": "[Demo]LB_OS",
+  "parentLoadBalancer": "LB_OS",
+  "serverNodeType": "LINUX",
+  "sortOrder": 2,
+  "tags": 
+  [
+    "Shell"
+  ],
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "AgentHeartbeat": 30000,
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "diskSpaceCheckEnabled": true,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "persistence": true,
+    "persistenceRetry": true,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180
+  },
+  "customFieldValues": {
+  }
+}

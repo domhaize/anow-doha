@@ -1,0 +1,45 @@
+{
+  "serverNodeType": "LINUX",
+  "sortOrder": 3,
+  "tags": 
+  [
+    "Shell"
+  ],
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "NoOfPrcss": 25,
+    "connectionTimeout": 60000,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "javaCmd": "/anow/agent/java/bin/java",
+    "leastDiskSpaceMB": 100,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "ivry-agent-03.remote_ssh",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "anow-ivry.remote_ssh",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "ivry-agent-01.remote_ssh",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "ivry-agent-02.remote_ssh",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "BAS_.remote_ssh",
+      "endpointType": "SSH"
+    }
+  ]
+}

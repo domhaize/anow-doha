@@ -1,0 +1,14 @@
+{
+  "description": "Oracle XE node ",
+  "serverNodeType": "ORACLE",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "Oracle_endpoint",
+      "endpointType": "ORACLE"
+    }
+  ]
+}

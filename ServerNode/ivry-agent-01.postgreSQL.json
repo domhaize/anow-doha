@@ -1,0 +1,54 @@
+{
+  "description": "postgreSQL node",
+  "serverNodeType": "POSTGRESQL",
+  "serverNodeWeightDemandStatus": "NORMAL",
+  "tags": 
+  [
+    "postgreSQL",
+    "Agent_Node_1"
+  ],
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "AgentHeartbeat": 30000,
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "diskSpaceCheckEnabled": true,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "persistence": true,
+    "persistenceRetry": true,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "postgreSQL_we_db_jobs_list",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_files_actions",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_sqlsensor",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_filetransfert",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_demo.bookings",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_anow",
+      "endpointType": "POSTGRESQL"
+    }
+  ]
+}

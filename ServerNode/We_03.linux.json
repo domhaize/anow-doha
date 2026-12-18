@@ -1,0 +1,13 @@
+{
+  "serverNodeType": "LINUX",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "We_03.linux_ENDPOINT",
+      "endpointType": "SSH"
+    }
+  ]
+}

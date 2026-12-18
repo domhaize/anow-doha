@@ -1,0 +1,11 @@
+{
+  "description": "File manage node for ivry-agent-03",
+  "serverNodeType": "FILE_MANAGER",
+  "tags": 
+  [
+    "FileMngt"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  }
+}

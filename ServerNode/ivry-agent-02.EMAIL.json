@@ -1,0 +1,20 @@
+{
+  "description": "Node Email pour envoi/réception emails",
+  "serverNodeType": "EMAIL",
+  "sortOrder": 1,
+  "tags": 
+  [
+    "Email"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "defaultEndpoint": true,
+      "endpoint": "Email_endpoint_gmail_u8235110975",
+      "endpointType": "EMAIL"
+    }
+  ]
+}

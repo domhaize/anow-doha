@@ -1,0 +1,18 @@
+{
+  "description": "Ansible node",
+  "serverNodeType": "ANSIBLE",
+  "tags": 
+  [
+    "WLA"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "ansible_Endpoint",
+      "endpointType": "ANSIBLE"
+    }
+  ]
+}

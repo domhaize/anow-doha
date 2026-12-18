@@ -1,0 +1,40 @@
+{
+  "serverNodeType": "LINUX",
+  "serverNodeWeightDemandStatus": "NORMAL",
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "diskSpaceCheckEnabled": true,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "persistence": true,
+    "persistenceRetry": true,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180,
+    "sysoutRmqTransferTtlMs": 60000
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "AWS_remote_SSH",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "ivry-agent-05.remote_ssh",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "we_db.remote_ssh",
+      "endpointType": "SSH"
+    },
+    {
+      "endpoint": "anowsrv_remote_ssh",
+      "endpointType": "SSH"
+    }
+  ]
+}

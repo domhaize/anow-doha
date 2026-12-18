@@ -1,0 +1,13 @@
+{
+  "serverNodeType": "FILE_MANAGER",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "FTP_on_we_db",
+      "endpointType": "FTP"
+    }
+  ]
+}

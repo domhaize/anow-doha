@@ -1,0 +1,88 @@
+{
+  "description": "File management on ANOW! Automate server",
+  "serverNodeType": "FILE_MANAGER",
+  "totalWeightCapacity": 50,
+  "configuration": {
+    "NoOfPrcss": 60,
+    "connectionTimeout": 60000,
+    "diskSpaceCheckEnabled": true,
+    "firstDayOfWeek": 6,
+    "ftpInterval": 5000,
+    "ftpPoolSize": 10,
+    "leastDiskSpaceMB": 100,
+    "persistence": true,
+    "persistenceRetry": true,
+    "persistenceRetryDelay": 5000,
+    "sysoutMaxAgeInDays": 180,
+    "sysoutRmqTransferTtlMs": 60000
+  },
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "FTP_on_we_db",
+      "endpointType": "FTP"
+    },
+    {
+      "endpoint": "S3_Endpoint",
+      "endpointType": "S3"
+    },
+    {
+      "endpoint": "AWS_S3_endpoint",
+      "endpointType": "S3"
+    },
+    {
+      "endpoint": "doha_google_drive",
+      "endpointType": "GOOGLE_DRIVE"
+    },
+    {
+      "endpoint": "FTP_on_NAS",
+      "endpointType": "FTP"
+    },
+    {
+      "endpoint": "FTPS_on_NAS",
+      "endpointType": "FTPS"
+    },
+    {
+      "endpoint": "Z16_FTP",
+      "endpointType": "MAINFRAME_FTP"
+    },
+    {
+      "endpoint": "Z16_FTP_MIOU",
+      "endpointType": "MAINFRAME_FTP"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_demo.bookings",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_files_actions",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_filetransfert",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_jobs_list",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_we_db_sqlsensor",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "postgreSQL_anow",
+      "endpointType": "POSTGRESQL"
+    },
+    {
+      "endpoint": "PGP-dominiquehaize",
+      "endpointType": "PGP"
+    },
+    {
+      "endpoint": "ivry-agent-02.RabbitMQ_endpoint",
+      "endpointType": "RABBIT_MQ"
+    }
+  ]
+}

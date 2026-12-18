@@ -1,0 +1,31 @@
+{
+  "folder": "FileTransfert",
+  "serverNodeType": "FILE_MANAGER",
+  "tags": 
+  [
+    "FileMngt"
+  ],
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "FTP_on_we_db",
+      "endpointType": "FTP"
+    },
+    {
+      "defaultEndpoint": true,
+      "endpoint": "S3_Endpoint",
+      "endpointType": "S3"
+    },
+    {
+      "endpoint": "Z16_FTP",
+      "endpointType": "MAINFRAME_FTP"
+    },
+    {
+      "endpoint": "google-drive",
+      "endpointType": "GOOGLE_DRIVE"
+    }
+  ]
+}

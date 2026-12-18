@@ -1,0 +1,14 @@
+{
+  "description": "RabbitMQ NOde",
+  "serverNodeType": "RABBIT_MQ",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "ivry-agent-02.RabbitMQ_endpoint",
+      "endpointType": "RABBIT_MQ"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "serverNodeType": "AUTOMATE_NOW",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "Anow_ivry_ENDPOINT",
+      "endpointType": "AUTOMATE_NOW"
+    }
+  ]
+}

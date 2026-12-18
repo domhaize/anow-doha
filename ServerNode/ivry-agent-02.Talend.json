@@ -1,0 +1,14 @@
+{
+  "description": "Talend Qlik Cloud",
+  "serverNodeType": "TALEND",
+  "totalWeightCapacity": 50,
+  "customFieldValues": {
+  },
+  "endpoints": 
+  [
+    {
+      "endpoint": "talend",
+      "endpointType": "TALEND"
+    }
+  ]
+}
