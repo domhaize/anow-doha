@@ -1,0 +1,30 @@
+{
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "COUNT",
+  "highRiskStatisticPeriod": "WEEK",
+  "highRiskThreshold": 5,
+  "owner": "Daniel.Sosinski",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "INTERNAL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AWS_EC2_MANAGE_INST",
+    "Webinar",
+    "DevOps"
+  ],
+  "taskType": "USER_CONFIRM",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "contentType": "TEXT",
+    "notificationGroup": "Administrateurs",
+    "resultLevel": "ROOT",
+    "userMessage": "Please confirm that preparation of the cloud Instance  can be proceed for the following parameters:\nUser name : ${AwsDemoUsr}\nImage Type : ${image_type}\nSubnet : ${subnet_id}\nInstance type : ${instance_type}\nConnection Credentials: ${key_name}\nSecurity Group : ${security_group_id}\nLife Time of instance : ${Life_time}\nInstance key : ${Instance_key}\nInstance name : ${Instance_value}\nVolume Size : ${Volume_size}",
+    "userMessageNoTitle": "Reject",
+    "userMessageTitle": "Cloud AWS instance acceptance",
+    "userMessageYesTitle": "Confirm"
+  }
+}

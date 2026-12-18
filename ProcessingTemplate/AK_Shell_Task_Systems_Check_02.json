@@ -1,0 +1,19 @@
+{
+  "description": "Shell Task Example 02",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "LB_OS",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "taskType": "SH",
+  "workspace": "AK_DEMO_General_Examples",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "[ -f /anow/agent/tmp/FTP1.txt ]\n\ncd /anow/agent/tmp\nls | grep list | xargs rm -f\nls\necho ANOWVAR:ROOT.task4=FTP2\necho \"\"${Password}\"\"\n\necho ${task1}\necho ${task2}\necho ${task3}\n\nsleep 4"
+  }
+}

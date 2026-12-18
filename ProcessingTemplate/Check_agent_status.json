@@ -1,0 +1,72 @@
+{
+  "description": "Check ANOW! agent status",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "passActionsToChildren": true,
+  "passResourceDependenciesToChildren": true,
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Internal"
+  ],
+  "workflowType": "CYCLE",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "checkBeforeFirstRun": true,
+    "cycleCondition": {
+      "criteria": 
+      [
+        {
+          "fieldName": "${agent_status}",
+          "operator": "EQ",
+          "value": "CONNECTED"
+        }
+      ],
+      "operator": "AND"
+    },
+    "cycleDelay": 15000,
+    "cycleDelayMode": "FINISH_TO_START",
+    "cycleFailMode": "RESTART_NONE",
+    "cycleType": "UNTIL"
+  },
+  "actions": 
+  [
+    {
+      "duration": 60000,
+      "durationThresholdType": "DURATION",
+      "processingActionType": "FORCE_FAILED",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "EXECUTING_LONG",
+      "skip": true,
+      "processingCommand": {
+        "abortChildren": false,
+        "actionTargetType": "SELF",
+        "forbidChildrenStart": true,
+        "forceChildren": false,
+        "keepForcedStatus": true,
+        "killChildren": false,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    }
+  ],
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "GET_Agent_Status_API",
+      "processingTemplate": "GET_Agent_Status_API",
+      "processingType": "TASK",
+      "serverNodeType": "REST_WEB_SERVICE",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "REST_WEB_SERVICE_CALL"
+    }
+  ]
+}

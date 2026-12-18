@@ -1,0 +1,57 @@
+{
+  "description": "Query Anow database",
+  "endpoint": "postgreSQL_anow",
+  "endpointType": "POSTGRESQL",
+  "folder": "",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-01.postgreSQL",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "POSTGRESQL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Airbus"
+  ],
+  "taskType": "RDBMS_SQL_STATEMENT",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "resultCsvTextQualifier": "",
+    "rowsVariable": "nb_row_sql_select_command",
+    "rowsVariableLevel": "ROOT",
+    "selectResultAction": "SYSOUT",
+    "selectResultVariableLevel": "ROOT",
+    "statement": "SELECT name, processing_type, task_type, duration, exit_code FROM anow.processing\nwhere domain = '${Domain}' limit 100;",
+    "statementType": "SELECT"
+  },
+  "actions": 
+  [
+    {
+      "duration": 300000,
+      "durationThresholdType": "DURATION",
+      "processingActionType": "HOLD",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "EXECUTING_LONG",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    }
+  ],
+  "designParameters": 
+  [
+    {
+      "allowExpressions": true,
+      "defaultValue": "Demo",
+      "editorType": "TEXT",
+      "name": "Domain",
+      "required": true,
+      "title": "Domaine"
+    }
+  ]
+}

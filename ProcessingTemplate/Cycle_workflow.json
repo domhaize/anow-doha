@@ -1,0 +1,42 @@
+{
+  "description": "worflow cycle specific time day",
+  "folder": "workflows",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Workflows"
+  ],
+  "workflowType": "CYCLE",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "checkBeforeFirstRun": false,
+    "cycleDelay": "1000",
+    "cycleDelayMode": "FINISH_TO_START",
+    "cycleFailMode": "RESTART_NONE",
+    "cycleTimeZone": "Europe/Paris",
+    "cycleType": "SPECIFIC_TIMES_OF_DAY",
+    "rescheduleOnDefinitionChange": false,
+    "specificTimesOfDay": "1:00,7:12,8:54,11:23,12:24,15:54,19:30"
+  },
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "shell_dummy",
+      "processingTemplate": "shell_dummy",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH"
+    }
+  ]
+}

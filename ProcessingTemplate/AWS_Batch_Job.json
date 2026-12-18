@@ -1,0 +1,27 @@
+{
+  "endpoint": "AWS_ENDPOINT",
+  "endpointType": "AWS",
+  "folder": "SwissLife",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "AWS",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "AWS",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AWS",
+    "SwissLife"
+  ],
+  "taskType": "AWS_BATCH_JOB",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "jobDefinition": "getting-started-wizard-job-definition",
+    "jobName": "getting-started-wizard-job",
+    "jobQueue": "getting-started-wizard-job-queue"
+  }
+}

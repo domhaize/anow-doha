@@ -1,0 +1,63 @@
+{
+  "folder": "c6394f05-7624-485d-83ce-7fad53f8eeb7",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "lazyLoad": true,
+  "owner": "doha",
+  "passActionsToChildren": true,
+  "passResourceDependenciesToChildren": true,
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "ALL",
+  "tags": 
+  [
+    "API"
+  ],
+  "workflowType": "FOR_EACH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "forEachCollection": "${jobs_list}",
+    "forEachCollectionType": "JSON",
+    "itemNamingConvention": "ALL_PROPERTIES",
+    "onUnresolvedVariables": "FAIL"
+  },
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "create_task_in_anow",
+      "processingTemplate": "create_task_in_anow",
+      "processingType": "TASK",
+      "serverNodeType": "REST_WEB_SERVICE",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "ALL",
+      "taskType": "REST_WEB_SERVICE_CALL"
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "start_task_delayed",
+      "processingTemplate": "start_task_delayed",
+      "processingType": "TASK",
+      "serverNodeType": "REST_WEB_SERVICE",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "ALL",
+      "taskType": "REST_WEB_SERVICE_CALL",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "create_task_in_anow",
+          "predecessor": "create_task_in_anow",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "REST_WEB_SERVICE",
+          "taskType": "REST_WEB_SERVICE_CALL"
+        }
+      ]
+    }
+  ]
+}

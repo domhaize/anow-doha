@@ -1,0 +1,25 @@
+{
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "COUNT",
+  "highRiskStatisticPeriod": "WEEK",
+  "highRiskThreshold": 5,
+  "node": "DS_NODE_LINUX",
+  "owner": "Daniel.Sosinski",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AWS_EC2_MANAGE_INST",
+    "Webinar",
+    "DevOps"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "aws --profile sosindemr ec2 run-instances --image-id ${image_type}  --count 1 --instance-type ${instance_type} --key-name ${key_name} --security-group-ids ${security_group_id} --subnet-id ${subnet_id} --output json --tag-specifications 'ResourceType=instance,Tags=[{Key=${Instance_key},Value=${Instance_value}}]' --block-device-mappings \"[{\\\"DeviceName\\\":\\\"/dev/sdf\\\",\\\"Ebs\\\":{\\\"VolumeSize\\\":${Volume_size},\\\"DeleteOnTermination\\\":false}}]\"\ninstance=$(aws --profile sosindemr ec2 describe-instances --filters \"Name=tag:${Instance_key}, Values=${Instance_value}\" --query \"Reservations[*].Instances[*].InstanceId\" --output text)\necho SINVAR:ROOT.instance_id=${instance}"
+  }
+}

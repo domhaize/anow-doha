@@ -1,0 +1,178 @@
+{
+  "folder": "AI",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "lazyLoad": true,
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AI"
+  ],
+  "workflowType": "STANDARD",
+  "customFieldValues": {
+  },
+  "docs": {
+    "documentation": "Use AI to fill the servicenow ticket"
+  },
+  "actions": 
+  [
+    {
+      "duration": 300,
+      "durationThresholdType": "PERCENT",
+      "processingActionType": "KILL",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "EXECUTING_LONG",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "contentType": "TEXT",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    }
+  ],
+  "dependencies": 
+  [
+    {
+      "dependencyType": "RESOURCE",
+      "lockState": "EXCLUSIVE",
+      "name": "app1_lock",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "app1_lock",
+      "resourceType": "LOCK",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "RESOURCE",
+      "name": "chatgpt",
+      "parent": "3c8129a3-eaa9-487d-a3e3-5a81ec34ceab",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "chatgpt",
+      "resourceType": "BINARY_SEMAPHORE",
+      "semaphoreState": "ON",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "RESOURCE",
+      "name": "chatgpt_api_token",
+      "parent": "3c8129a3-eaa9-487d-a3e3-5a81ec34ceab",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "chatgpt_api_token",
+      "resourceType": "VARIABLE",
+      "value": "",
+      "valueOperator": "IS_NOT_NULL",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "AND",
+      "groupId": "3c8129a3-eaa9-487d-a3e3-5a81ec34ceab",
+      "name": "AND",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "workflowType": "STANDARD"
+    }
+  ],
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "Test_AI_Fail_With_Random_Error",
+      "processingTemplate": "Test_AI_Fail_With_Random_Error",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH",
+      "actions": 
+      [
+        {
+          "processingActionType": "FORCE_COMPLETED",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_FAILED",
+          "processingCommand": {
+            "actionTargetType": "SELF",
+            "keepForcedStatus": true,
+            "restartType": "RESTART_FROM_BEGINNING"
+          }
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "Call_Rest_Chatgpt",
+      "processingTemplate": "Call_Rest_Chatgpt",
+      "processingType": "TASK",
+      "serverNodeType": "REST_WEB_SERVICE",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "REST_WEB_SERVICE_CALL",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "Test_AI_Fail_With_Random_Error",
+          "predecessor": "Test_AI_Fail_With_Random_Error",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "Remove_Chatgpt_Newline",
+      "processingTemplate": "Remove_Chatgpt_Newline",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "Call_Rest_Chatgpt",
+          "predecessor": "Call_Rest_Chatgpt",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "REST_WEB_SERVICE",
+          "taskType": "REST_WEB_SERVICE_CALL"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "ServiceNow_Create_Incident_With_Help",
+      "processingTemplate": "ServiceNow_Create_Incident_With_Help",
+      "processingType": "TASK",
+      "serverNodeType": "SERVICE_NOW",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SERVICE_NOW_CREATE_INCIDENT",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "Remove_Chatgpt_Newline",
+          "predecessor": "Remove_Chatgpt_Newline",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    }
+  ]
+}

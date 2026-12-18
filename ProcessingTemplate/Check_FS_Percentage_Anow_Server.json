@@ -1,0 +1,73 @@
+{
+  "description": "Check percentage disk used on ANOW! server",
+  "folder": "taches",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "LB_OS",
+  "owner": "daniel.sosinski",
+  "priority": "0",
+  "processingType": "TASK",
+  "resultMapping": "Check_FS_Result_Map_for_Percentage_size",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Internal",
+    "maintenance"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "outputpercentage=`df -h | grep '/dev/mapper/ol_anow--ivry-root' | awk '{ print $5}'`\noutputsize=`df -h | grep '/dev/mapper/ol_anow--ivry-root' | awk '{ print substr($4, 1 , length($4)-1) }'`\nusedpercentage=$(echo $outputpercentage | awk '{ print $1}' | cut -d'%' -f1  )\nusedsize=$(echo $outputsize | awk '{ print $1}' | cut -d'%' -f1  )\necho \"ANOWVAR:ROOT.SPACE_USED_PERCENTAGE=${usedpercentage}\"\necho \"ANOWVAR:ROOT.SPACE_USED_SIZE=${usedsize}\"\n",
+    "serviceMode": {
+      "runMode": "ONCE"
+    }
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "NOTIFY_GROUP",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "condition": {
+        "criteria": 
+        [
+          {
+            "fieldName": "${SPACE_USED_PERCENTAGE}",
+            "operator": "GT_NUM",
+            "value": "86"
+          }
+        ],
+        "operator": "AND"
+      },
+      "processingCommand": {
+        "attachLogFile": false,
+        "confirmationRequired": false,
+        "notificationGroup": "Administrateurs",
+        "notificationMessageTemplate": "ANOW_FileSystem_Issue"
+      }
+    },
+    {
+      "processingActionType": "SET_METRIC",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "operator": "SET_NUM",
+        "resource": "ANOW_DEMO_FS_Current_Consumption_Percentage",
+        "value": "${SPACE_USED_PERCENTAGE}"
+      }
+    },
+    {
+      "processingActionType": "SET_METRIC",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "operator": "SET_NUM",
+        "resource": "ANOW_DEMO_FS_Available_GB",
+        "value": "${SPACE_USED_SIZE}"
+      }
+    }
+  ]
+}

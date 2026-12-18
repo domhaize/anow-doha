@@ -1,0 +1,318 @@
+{
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "COUNT",
+  "highRiskStatisticPeriod": "WEEK",
+  "highRiskThreshold": 5,
+  "owner": "Daniel.Sosinski",
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Webinar",
+    "AWS_EC2",
+    "DevOps"
+  ],
+  "title": "DevOps_AWSEC2_Provisioning_env",
+  "workflowType": "STANDARD",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "notificationGroup": null,
+    "resultLevel": "ROOT",
+    "userMessage": "Are you sure?",
+    "userMessageNoTitle": "",
+    "userMessageTitle": "Please confirm",
+    "userMessageYesTitle": "Confirm"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "RESTART",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "actionTargetType": "RELATED",
+        "keepForcedStatus": true,
+        "operator": "",
+        "relation": {
+          "relationType": "PREDECESSOR"
+        },
+        "restartCounter": 10,
+        "restartMode": "COUNTER",
+        "restartType": "RESTART_FROM_BEGINNING",
+        "timestampSelector": "SAME"
+      }
+    },
+    {
+      "processingActionType": "NOTIFY_GROUP",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "attachLogFile": true,
+        "confirmationRequired": true,
+        "confirmationTimeLimit": 1800000,
+        "keepForcedStatus": true,
+        "notificationGroup": "Approvers",
+        "notificationMessageTemplate": "DS_ORA_MESSAGE",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    },
+    {
+      "processingActionType": "RESTART",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_LOADED",
+      "skip": true,
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartCounter": 1,
+        "restartMode": "COUNTER",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    }
+  ],
+  "items": 
+  [
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_PROVIDE_AWS_INSTANCE_PARAMS",
+      "processingTemplate": "DEMO_DS_PROVIDE_AWS_INSTANCE_PARAMS",
+      "processingType": "TASK",
+      "resultMapping": "ANOW_SPARK_TASK_RM",
+      "serverNodeType": "INTERNAL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "USER_INPUT",
+      "title": "DEMO_DS_PROVIDE_AWS_INSTANCE_PARAMS"
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_AWS_CREATE_INSTANCE_CONFIRM",
+      "processingTemplate": "DEMO_DS_AWS_CREATE_INSTANCE_CONFIRM",
+      "processingType": "TASK",
+      "serverNodeType": "INTERNAL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "USER_CONFIRM",
+      "title": "DEMO_DS_AWS_CREATE_INSTANCE_CONFIRM",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_PROVIDE_AWS_INSTANCE_PARAMS",
+          "predecessor": "DEMO_DS_PROVIDE_AWS_INSTANCE_PARAMS",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "INTERNAL",
+          "taskType": "USER_INPUT"
+        }
+      ]
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_CREATE_AWS_INSTANCE",
+      "processingTemplate": "DEMO_DS_CREATE_AWS_INSTANCE",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "SH",
+      "title": "DEMO_DS_CREATE_AWS_INSTANCE",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_AWS_CREATE_INSTANCE_CONFIRM",
+          "predecessor": "DEMO_DS_AWS_CREATE_INSTANCE_CONFIRM",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "INTERNAL",
+          "taskType": "USER_CONFIRM"
+        }
+      ]
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_AWS_CREATE_USER",
+      "processingTemplate": "DEMO_DS_AWS_CREATE_USER",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "MEDIAN",
+      "statisticPeriod": "ALL",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "SH",
+      "title": "DEMO_DS_AWS_CREATE_USER",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_CREATE_AWS_INSTANCE",
+          "predecessor": "DEMO_DS_CREATE_AWS_INSTANCE",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_AWS_INSTANCE_LIFE_TIME",
+      "processingTemplate": "DEMO_DS_AWS_INSTANCE_LIFE_TIME",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "SH",
+      "title": "DEMO_DS_AWS_INSTANCE_LIFE_TIME",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_CREATE_AWS_INSTANCE",
+          "predecessor": "DEMO_DS_CREATE_AWS_INSTANCE",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_AWS_SEND_CREDENTIALS",
+      "processingTemplate": "DEMO_DS_AWS_SEND_CREDENTIALS",
+      "processingType": "TASK",
+      "serverNodeType": "EMAIL",
+      "statisticMethod": "MEDIAN",
+      "statisticPeriod": "ALL",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "EMAIL_SEND",
+      "title": "DEMO_DS_AWS_SEND_CREDENTIALS",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_AWS_CREATE_USER",
+          "predecessor": "DEMO_DS_AWS_CREATE_USER",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_STOP_AWS_INSTANCE",
+      "processingTemplate": "DEMO_DS_STOP_AWS_INSTANCE",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "SH",
+      "title": "DEMO_DS_STOP_AWS_INSTANCE",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_AWS_INSTANCE_LIFE_TIME",
+          "predecessor": "DEMO_DS_AWS_INSTANCE_LIFE_TIME",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "disallowConcurrentExecution": false,
+      "folder": "DevOps",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "WEEK",
+      "highRiskThreshold": 3,
+      "name": "DEMO_DS_TERMINATE_AWS_INSTANCE",
+      "processingTemplate": "DEMO_DS_TERMINATE_AWS_INSTANCE",
+      "processingType": "TASK",
+      "serverNode": "DS_NODE_LINUX",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "tags": 
+      [
+        "DevOps"
+      ],
+      "taskType": "SH",
+      "title": "DEMO_DS_TERMINATE_AWS_INSTANCE",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "DEMO_DS_STOP_AWS_INSTANCE",
+          "predecessor": "DEMO_DS_STOP_AWS_INSTANCE",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    }
+  ]
+}

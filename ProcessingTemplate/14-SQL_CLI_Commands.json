@@ -1,0 +1,21 @@
+{
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "OS.Linux",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Airbus"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "set -e\necho \"Database schema export\"\npg_dump -h localhost -U anow -d anow --schema-only > /anow/tmp/backups/schema.sql\necho \"Database schema export\"\n#pg_dump -U anow anow > /anow/tmp/backups/anow_full_database.sql\n\n"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "endpoint": "postgreSQL_anow",
+  "endpointType": "POSTGRESQL",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-01.postgreSQL",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "POSTGRESQL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "taskType": "RDBMS_SQL_STATEMENT",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "resultCsvTextQualifier": "",
+    "rowsVariableLevel": "SELF",
+    "statement": "SELECT\n    schemaname || '.' || relname AS table_name,\n    pg_size_pretty(pg_relation_size(relid)) AS table_data,\n    pg_size_pretty(\n        pg_total_relation_size(relid)\n        - pg_relation_size(relid)\n    ) AS indexes_and_toast,\n    pg_size_pretty(pg_total_relation_size(relid)) AS total_size,\n    n_live_tup AS estimated_rows\nFROM pg_stat_user_tables\nORDER BY pg_total_relation_size(relid) DESC\nLIMIT 20;\n",
+    "statementType": "SELECT"
+  }
+}

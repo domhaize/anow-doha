@@ -1,0 +1,123 @@
+{
+  "description": "Get lambda process status",
+  "folder": "AWS",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "OS.Linux",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "aws",
+    "SwissLife",
+    "Demo"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "#!/bin/bash\n\nexport AWS_ACCESS_KEY_ID=${aws_access_key_id}\nexport AWS_SECRET_ACCESS_KEY=${aws_secret_access_key}\nexport AWS_DEFAULT_REGION=${aws_region}\n\nLOG_GROUP=\"/aws/lambda/${lambda_function}\"\n\necho \"========================================\"\necho \"Lambda : ${lambda_function}\"\necho \"========================================\"\n\nSTREAM=$(aws logs describe-log-streams \\\n    --log-group-name \"$LOG_GROUP\" \\\n    --order-by LastEventTime \\\n    --descending \\\n\t--no-paginate \\\n    --query 'logStreams[0].logStreamName' \\\n    --output text)\n\nif [ -z \"$STREAM\" ] || [ \"$STREAM\" = \"None\" ]; then\n    echo \"FAILED\"\n    echo \"Aucun Log Stream trouvé\"\n    exit 1\nfi\n\necho \"Dernier Stream : $STREAM\"\necho\n\nLOGS=$(aws logs get-log-events \\\n    --log-group-name \"$LOG_GROUP\" \\\n    --log-stream-name \"$STREAM\" \\\n    --query 'events[*].message' \\\n    --output text | tr '\\t' '\\n')\n\nREPORT=$(echo \"$LOGS\" | grep \"REPORT RequestId\" | tail -1)\nresult=${LOGS#*REPORT RequestId }\necho \"METRICS\"\necho \"--------\"\necho \"$result\" | tail -5\n\nif [ -z \"$REPORT\" ]; then\n    echo \"FAILED\"\n    echo \"Aucune ligne REPORT trouvée\"\n    exit 1\nfi\necho\n\nERRORS=$(echo \"$LOGS\" | grep -iE \\\n'ERROR|Exception|Traceback|Runtime.ExitError|Task timed out|Process exited before completing request')\n\nif [ -n \"$ERRORS\" ]; then\n    echo \"STATUS : FAILED\"\n    echo\n    echo \"ERROR DETAILS\"\n    echo \"-------------\"\n    echo \"$ERRORS\"\n\n    echo\n    echo \"FULL LOG\"\n    echo \"--------\"\n    echo \"$LOGS\"\n\n    exit 1\nfi\n\necho \"STATUS : SUCCESS\"\necho \"Full log:\"\necho $LOGS\nexit 0\n\n"
+  },
+  "designParameters": 
+  [
+    {
+      "allowExpressions": true,
+      "editorType": "TEXT",
+      "name": "function_name",
+      "required": true,
+      "title": "Fonction Lambda"
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "duration",
+      "outputFormat": "TEXT",
+      "title": "Duration",
+      "outputDefinition": {
+        "linePattern": "Duration: ",
+        "linePatternOperator": "STARTS_WITH",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": " ms",
+        "valueStartOperator": "END_OF_PATTERN",
+        "valueStartSubstring": "Duration: "
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "billed_duration",
+      "outputFormat": "TEXT",
+      "title": "Billed Duration",
+      "outputDefinition": {
+        "linePattern": "Billed Duration: ",
+        "linePatternOperator": "STARTS_WITH",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": " ms",
+        "valueStartOperator": "END_OF_PATTERN",
+        "valueStartSubstring": "Billed Duration: "
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "lambda_status",
+      "outputFormat": "TEXT",
+      "title": "Lambda status (FAILED or SUCCESS)",
+      "outputDefinition": {
+        "linePattern": "STATUS : ",
+        "linePatternOperator": "STARTS_WITH",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "LINE_END",
+        "valueStartOperator": "END_OF_PATTERN"
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "max_memory_used",
+      "outputFormat": "TEXT",
+      "title": "Max Memory Used",
+      "outputDefinition": {
+        "linePattern": "Max Memory Used: ",
+        "linePatternOperator": "STARTS_WITH",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": " MB",
+        "valueStartOperator": "END_OF_PATTERN",
+        "valueStartSubstring": "Max Memory Used: "
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "memory_size",
+      "outputFormat": "TEXT",
+      "title": "Memory Size",
+      "outputDefinition": {
+        "linePattern": "Memory Size: ",
+        "linePatternOperator": "STARTS_WITH",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": " MB",
+        "valueStartOperator": "END_OF_PATTERN",
+        "valueStartSubstring": "Memory Size: "
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "init_duration",
+      "outputFormat": "TEXT",
+      "title": "Init Duration",
+      "outputDefinition": {
+        "linePattern": "Init Duration: ",
+        "linePatternOperator": "STARTS_WITH",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": " ms",
+        "valueStartOperator": "END_OF_PATTERN",
+        "valueStartSubstring": "Init Duration: "
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Shell Task Example 01",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "LB_OS",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "taskType": "SH",
+  "workspace": "AK_DEMO_General_Examples",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "echo \"Start MultiCloud Processing\" > /anow/agent/tmp/FTP1.txt\n##Append to file##\nls -l /anow/agent/tmp >> /anow/agent/tmp/FTP1.txt\ncat FTP1.txt\n\n#ANOW Variable Examples - ROOT, PARENT, SELF\n\n#echo ANOWVAR:ROOT.task1=FTP1\necho ANOWVAR:ROOT.task1=Root Level Variable\necho ANOWVAR:PARENT.task2=Parent Level Variable\necho ANOWVAR:SELF.task3=Self Level Variable\n\n\nexit 0\n\nsleep 4"
+  }
+}

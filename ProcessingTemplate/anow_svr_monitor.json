@@ -1,0 +1,36 @@
+{
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "monitorType": "SYSTEM_MONITOR",
+  "node": "OS.Linux",
+  "owner": "Administrator",
+  "priority": "0",
+  "processingType": "SERVICE",
+  "resultMapping": "cpu_value",
+  "serverNodeType": "LINUX",
+  "serviceType": "MONITOR",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "demo"
+  ],
+  "processingCommand": {
+    "onProcessNotFound": "CONTINUE",
+    "serviceMode": {
+      "runMode": "ONCE"
+    }
+  },
+  "designParameters": 
+  [
+    {
+      "editorType": "OUTPUT",
+      "name": "cpu",
+      "outputFormat": "JSON",
+      "title": "cpu",
+      "outputDefinition": {
+        "dataPath": "$.hardware.processor.systemLoadAverage"
+      }
+    }
+  ]
+}

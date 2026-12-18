@@ -1,0 +1,49 @@
+{
+  "description": "Linux Shell Checks Rabbit MQ Certificate Expiration",
+  "folder": "4fbde5ce-f1e2-4a7d-9caf-2ce98ebe0805",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "local_Linux_node",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "resultMapping": "RabbitMQ_Result_Map_for_Days_Left",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "maintenance"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+    "Example_Checkbox": "No"
+  },
+  "processingCommand": {
+    "script": "#Checks RabbitMQ Certificate\n#Includes Result Mapping to provide accurate status\n\ncd /anow/app/ssl/rabbitmq\n#Get the date from pkcs12 certificate\ndateStr=`openssl pkcs12 -in client_certificate.p12 -password pass: -nodes | openssl x509 -noout -enddate |cut -c 10-`\n#Format the collected date\nendDate=`date --date=\"$dateStr\" --utc +\"%Y%m%d\"`\n#Display current date\ntoday=`date --utc +\"%Y%m%d\"`\n#Calculate the difference in DAYS\nlet DIFF=($(date +%s -d $endDate)-$(date +%s -d $today))/86400\necho \"ANOWVAR:ROOT.DIFF=$DIFF\"\nexit $DIFF"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "SET_METRIC",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "condition": {
+        "criteria": 
+        [
+          {
+            "fieldName": "${DIFF}",
+            "operator": "IS_NOT_NULL",
+            "value": null
+          }
+        ],
+        "operator": "AND"
+      },
+      "processingCommand": {
+        "operator": "SET_NUM",
+        "resource": "rabbit_cert_days_left_Metric",
+        "value": "${DIFF}"
+      }
+    }
+  ]
+}

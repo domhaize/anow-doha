@@ -1,0 +1,86 @@
+{
+  "description": "Execute a SQL Command using CLI on agent side",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "OS.Linux",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Airbus"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "psql -h localhost -p 5432 -U postgres -d anow -c \"ALTER TABLE test_cli.table_data1 ADD COLUMN data3 text;\" --log-file=anowdb.log\ncat anowdb.log\nrm anowdb.log\n"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "SET_STATUS_CODE",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING",
+        "statusCode": "PSQL command sucessfull"
+      }
+    },
+    {
+      "processingActionType": "FORCE_FAILED",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "condition": {
+        "criteria": 
+        [
+          {
+            "fieldName": "${ERROR}",
+            "operator": "IS_NOT_NULL",
+            "value": null
+          }
+        ],
+        "operator": "AND"
+      },
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    },
+    {
+      "processingActionType": "SET_STATUS_CODE",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING",
+        "statusCode": "${ERROR}"
+      }
+    }
+  ],
+  "designParameters": 
+  [
+    {
+      "editorType": "OUTPUT",
+      "name": "ERROR",
+      "outputFormat": "TEXT",
+      "title": "ERROR",
+      "outputDefinition": {
+        "linePattern": "ERROR:  ",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "LINE_END",
+        "valueStartOperator": "END_OF_PATTERN"
+      }
+    }
+  ]
+}

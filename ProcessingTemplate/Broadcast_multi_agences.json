@@ -1,0 +1,47 @@
+{
+  "description": "Execute jobs/workflows simultanément sur plusieurs sites",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Workflows"
+  ],
+  "workflowType": "BROADCAST",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "broadcastExpression": "ivry-agent-01.OS,ivry-agent-02.OS,ivry-agent-03.OS",
+    "ignoreDisconnectedNodes": false,
+    "sequentialProcessing": false,
+    "useOnlyFirstNode": false
+  },
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "G0502",
+      "processingTemplate": "G0502",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH"
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "TESTAPI",
+      "processingTemplate": "TESTAPI",
+      "processingType": "WORKFLOW",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "workflowType": "STANDARD"
+    }
+  ]
+}

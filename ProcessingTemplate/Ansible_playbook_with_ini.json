@@ -1,0 +1,164 @@
+{
+  "description": "Ansible playbook test with parameters in ini file",
+  "endpoint": "ansible_Endpoint",
+  "endpointType": "ANSIBLE",
+  "folder": "WLA",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent_01.ansible",
+  "owner": "root",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "ANSIBLE",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "WLA"
+  ],
+  "taskType": "ANSIBLE_PLAYBOOK",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "pathParameters": "-i ${ini_file} -vvv",
+    "script": "- name: Simple Ansible test playbook\n  hosts: all\n  become: false\n  gather_facts: true\n\n  tasks:\n    - name: Check connectivity (ping)\n      ansible.builtin.ping:\n\n    - name: Show basic host info\n      ansible.builtin.debug:\n        msg:\n          - \"Host: {{ inventory_hostname }}\"\n          - \"OS: {{ ansible_distribution }} {{ ansible_distribution_version }}\"\n          - \"Kernel: {{ ansible_kernel }}\"\n          - \"IP: {{ ansible_default_ipv4.address | default('N/A') }}\"\n\n    - name: Create a test file on the remote host\n      ansible.builtin.copy:\n        dest: /home/beta/beta_tmp/ansible_test.txt\n        content: |\n          Ansible test OK\n          Host: {{ inventory_hostname }}\n          Time: {{ ansible_date_time.iso8601 }}\n\n    - name: Read the test file back\n      ansible.builtin.command: cat /home/beta/beta_tmp/ansible_test.txt\n      register: test_file_contents\n      changed_when: false\n\n    - name: Print the file contents\n      ansible.builtin.debug:\n        var: test_file_contents.stdout"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "SET_STATUS_CODE",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING",
+        "statusCode": "0",
+        "statusMessage": "Ansible Status ok=${ok} skipped=${skipped} failed=${failed}"
+      }
+    },
+    {
+      "processingActionType": "NOTIFY_GROUP",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "attachLogFile": true,
+        "keepForcedStatus": true,
+        "notificationGroup": "Administrateurs",
+        "notificationMessageTemplate": "Ansible_end_task",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    }
+  ],
+  "designParameters": 
+  [
+    {
+      "allowExpressions": true,
+      "defaultValue": "/home/beta/inventory.ini",
+      "editorType": "TEXT",
+      "hint": "-i /home/beta/inventory.ini",
+      "name": "ini_file",
+      "required": true,
+      "title": "Ini file for ansible input parameters"
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "failed",
+      "outputFormat": "TEXT",
+      "title": "failed",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": "    skipped=",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "failed="
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "ignored",
+      "outputFormat": "TEXT",
+      "title": "ignored",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndLength": 3,
+        "valueEndOperator": "LINE_END",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "ignored="
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "ok",
+      "outputFormat": "TEXT",
+      "title": "ok",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": "    changed=",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "ok="
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "rescued",
+      "outputFormat": "TEXT",
+      "title": "rescued",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": "    ignored=",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "rescued="
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "skipped",
+      "outputFormat": "TEXT",
+      "title": "skipped",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": "    rescued=",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "skipped="
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "changed",
+      "outputFormat": "TEXT",
+      "title": "changed",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": "    unreachable=",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "changed="
+      }
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "unreachable",
+      "outputFormat": "TEXT",
+      "title": "unreachable",
+      "outputDefinition": {
+        "linePattern": "localhost                  :",
+        "linePatternOperator": "STARTS_WITH",
+        "valueEndOperator": "START_OF_SUBSTRING",
+        "valueEndSubstring": "    failed=",
+        "valueStartOperator": "END_OF_SUBSTRING",
+        "valueStartSubstring": "unreachable="
+      }
+    }
+  ]
+}

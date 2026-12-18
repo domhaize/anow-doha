@@ -1,0 +1,143 @@
+{
+  "description": "Execute stored procedure on Demo database",
+  "endpoint": "postgreSQL_we_db_demo.bookings",
+  "endpointType": "POSTGRESQL",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-01.postgreSQL",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "POSTGRESQL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Airbus"
+  ],
+  "taskType": "RDBMS_STORED_PROCEDURE",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "databaseSchema": "bookings",
+    "databaseStoredProcedure": "get_passengers",
+    "databaseStoredProcedureId": "bookings.get_passengers",
+    "databaseStoredProcedureParams": 
+    [
+      {
+        "dbColumnByteLength": 0,
+        "dbColumnPrecision": 0,
+        "dbColumnRadix": 0,
+        "dbColumnScale": 0,
+        "id": "bookingsget_passengers.p_flight_id",
+        "inputValue": "${flight_id}",
+        "ordinalPosition": 1,
+        "parameterDataType": "int4",
+        "parameterJavaType": 4,
+        "parameterName": "p_flight_id",
+        "parameterType": "IN",
+        "procedureName": "get_passengers",
+        "required": 2,
+        "required2": 2,
+        "schemaName": "bookings"
+      },
+      {
+        "dbColumnByteLength": 0,
+        "dbColumnPrecision": 0,
+        "dbColumnRadix": 0,
+        "dbColumnScale": 0,
+        "id": "bookingsget_passengers.ticket_no",
+        "ordinalPosition": 999,
+        "outputMapping": "ticket_no",
+        "parameterDataType": "bpchar",
+        "parameterJavaType": 1,
+        "parameterName": "ticket_no",
+        "parameterType": "RETURN_VALUE",
+        "procedureName": "get_passengers",
+        "required": 2,
+        "required2": 2,
+        "schemaName": "bookings"
+      },
+      {
+        "dbColumnByteLength": 0,
+        "dbColumnPrecision": 0,
+        "dbColumnRadix": 0,
+        "dbColumnScale": 0,
+        "id": "bookingsget_passengers.passenger_name",
+        "ordinalPosition": 999,
+        "outputMapping": "passenger_name",
+        "parameterDataType": "text",
+        "parameterJavaType": 12,
+        "parameterName": "passenger_name",
+        "parameterType": "RETURN_VALUE",
+        "procedureName": "get_passengers",
+        "required": 2,
+        "required2": 2,
+        "schemaName": "bookings"
+      },
+      {
+        "dbColumnByteLength": 0,
+        "dbColumnPrecision": 0,
+        "dbColumnRadix": 0,
+        "dbColumnScale": 0,
+        "id": "bookingsget_passengers.fare_conditions",
+        "ordinalPosition": 999,
+        "outputMapping": "fare_cond",
+        "parameterDataType": "varchar",
+        "parameterJavaType": 12,
+        "parameterName": "fare_conditions",
+        "parameterType": "RETURN_VALUE",
+        "procedureName": "get_passengers",
+        "required": 2,
+        "required2": 2,
+        "schemaName": "bookings"
+      },
+      {
+        "dbColumnByteLength": 0,
+        "dbColumnPrecision": 0,
+        "dbColumnRadix": 0,
+        "dbColumnScale": 0,
+        "id": "bookingsget_passengers.amount",
+        "ordinalPosition": 999,
+        "outputMapping": "amount",
+        "parameterDataType": "numeric",
+        "parameterJavaType": 2,
+        "parameterName": "amount",
+        "parameterType": "RETURN_VALUE",
+        "procedureName": "get_passengers",
+        "required": 2,
+        "required2": 2,
+        "schemaName": "bookings"
+      },
+      {
+        "dbColumnByteLength": 0,
+        "dbColumnPrecision": 0,
+        "dbColumnRadix": 0,
+        "dbColumnScale": 0,
+        "id": "bookingsget_passengers.seat_no",
+        "ordinalPosition": 999,
+        "outputMapping": "seat_number",
+        "parameterDataType": "varchar",
+        "parameterJavaType": 12,
+        "parameterName": "seat_no",
+        "parameterType": "RETURN_VALUE",
+        "procedureName": "get_passengers",
+        "required": 2,
+        "required2": 2,
+        "schemaName": "bookings"
+      }
+    ],
+    "procedureDisplayName": "get_passengers"
+  },
+  "designParameters": 
+  [
+    {
+      "allowExpressions": true,
+      "defaultValue": "89752",
+      "editorType": "TEXT",
+      "name": "flight_id",
+      "required": true,
+      "title": "Flight ID"
+    }
+  ]
+}

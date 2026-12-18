@@ -1,0 +1,37 @@
+{
+  "description": "Powershell Task Example 01",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-04.OS",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "WINDOWS",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "taskType": "POWERSHELL",
+  "workspace": "AK_DEMO_General_Examples",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "#Check Previous Task - ${task1}\n\n#Check Java Version\njava -version\n\n#Check PS Version\n$PSVersionTable #\n\nStart-Sleep -seconds 5\n\n#$IP = \"${RESP_IP}\"\n#$IP | Out-File C:\\anow\\agent\\sysout\\${template}.txt\n\n#IF Needed -- Update Java Version\n\n#Check Agent Version"
+  },
+  "designParameters": 
+  [
+    {
+      "editorType": "OUTPUT",
+      "name": "Java_Version",
+      "outputFormat": "TEXT",
+      "title": "Java_Version",
+      "outputDefinition": {
+        "linePattern": "java version*",
+        "linePatternOperator": "CONTAINS",
+        "outputLevel": "ROOT",
+        "valueEndOperator": "LINE_END",
+        "valueEndSubstring": "\"",
+        "valueStartOperator": "START_OF_PATTERN",
+        "valueStartSubstring": "\""
+      }
+    }
+  ]
+}

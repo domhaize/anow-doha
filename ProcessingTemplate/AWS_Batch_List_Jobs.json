@@ -1,0 +1,21 @@
+{
+  "folder": "SwissLife",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "integration": "Integration_AWS_Batch_List_Jobs",
+  "integrationType": "TEMPLATE",
+  "node": "ivry-agent-02.OS",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "SwissLife"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  }
+}

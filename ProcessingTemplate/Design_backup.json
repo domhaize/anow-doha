@@ -1,0 +1,21 @@
+{
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "INTERNAL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "internal"
+  ],
+  "taskType": "DESIGN_BACKUP",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "backupFilePrefix": "${currentDateTime}",
+    "backupFolder": "/home/beta/backup_files/"
+  }
+}

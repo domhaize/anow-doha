@@ -1,0 +1,25 @@
+{
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "COUNT",
+  "highRiskStatisticPeriod": "WEEK",
+  "highRiskThreshold": 5,
+  "node": "DS_NODE_LINUX",
+  "owner": "Daniel.Sosinski",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AWS_EC2_MANAGE_INST",
+    "Webinar",
+    "DevOps"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "sleep ${Life_time}"
+  }
+}

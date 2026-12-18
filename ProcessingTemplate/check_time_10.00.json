@@ -1,0 +1,21 @@
+{
+  "description": "Check if 10:00",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "INTERNAL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Internal"
+  ],
+  "taskType": "CHECK_TIME",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "from": 36000000
+  }
+}

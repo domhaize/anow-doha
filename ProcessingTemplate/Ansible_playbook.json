@@ -1,0 +1,25 @@
+{
+  "description": "Ansible playbook simple test",
+  "endpoint": "ansible_Endpoint",
+  "endpointType": "ANSIBLE",
+  "folder": "WLA",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent_01.ansible",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "ANSIBLE",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "WLA"
+  ],
+  "taskType": "ANSIBLE_PLAYBOOK",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "- name: Simple localhost Ansible test\n  hosts: localhost\n  connection: local\n  gather_facts: true\n\n  tasks:\n    - name: Ping localhost\n      ansible.builtin.ping:\n\n    - name: Show basic host info\n      ansible.builtin.debug:\n        msg:\n          - \"Host: {{ inventory_hostname }}\"\n          - \"OS: {{ ansible_distribution }} {{ ansible_distribution_version }}\"\n          - \"Kernel: {{ ansible_kernel }}\"\n          - \"User: {{ ansible_user_id }}\"\n          - \"Python: {{ ansible_python_version }}\"\n\n    - name: Create a test file locally\n      ansible.builtin.copy:\n        dest: /tmp/ansible_local_test.txt\n        mode: \"0644\"\n        content: |\n          Ansible localhost test OK\n          Host: {{ inventory_hostname }}\n          Time: {{ ansible_date_time.iso8601 }}\n\n    - name: Read the test file back\n      ansible.builtin.command: cat /tmp/ansible_local_test.txt\n      register: test_file\n      changed_when: false\n\n    - name: Print the file contents\n      ansible.builtin.debug:\n        var: test_file.stdout\n\n        "
+  }
+}

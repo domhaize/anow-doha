@@ -1,0 +1,44 @@
+{
+  "description": "Get log from AWS process",
+  "folder": "AWS",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "OS.Linux",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "aws",
+    "SwissLife"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "export AWS_ACCESS_KEY_ID=${aws_access_key_id}\nexport AWS_SECRET_ACCESS_KEY=${aws_secret_access_key}\nexport AWS_DEFAULT_REGION=${aws_region}\nSTREAM=$(aws logs describe-log-streams \\\n--log-group-name ${log-group-name} \\\n--order-by LastEventTime \\\n--descending \\\n--no-paginate \\\n--query 'logStreams[0].logStreamName' \\\n--output text)\necho \"STREAM=\"$STREAM\naws logs get-log-events \\\n--log-group-name ${log-group-name} \\\n--log-stream-name \"$STREAM\""
+  },
+  "designParameters": 
+  [
+    {
+      "allowExpressions": true,
+      "defaultValue": "/aws/lambda/Serverless-Fortune-API",
+      "editorType": "TEXT",
+      "name": "log-group-name",
+      "required": true,
+      "title": "log-group-name"
+    },
+    {
+      "editorType": "OUTPUT",
+      "name": "log-stream-name",
+      "outputFormat": "JSON",
+      "title": "log-stream-name",
+      "outputDefinition": {
+        "dataPath": "$.logStreams[0].logStreamName"
+      }
+    }
+  ]
+}

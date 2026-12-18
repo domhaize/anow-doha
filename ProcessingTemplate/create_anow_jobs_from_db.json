@@ -1,0 +1,57 @@
+{
+  "description": "Create jobs from informations in postgreSQL database",
+  "folder": "c6394f05-7624-485d-83ce-7fad53f8eeb7",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "passActionsToChildren": true,
+  "passResourceDependenciesToChildren": true,
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "ALL",
+  "tags": 
+  [
+    "API",
+    "postgreSQL"
+  ],
+  "workflowType": "STANDARD",
+  "customFieldValues": {
+  },
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "read_jobs_db_table",
+      "processingTemplate": "read_jobs_db_table",
+      "processingType": "TASK",
+      "serverNodeType": "POSTGRESQL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "RDBMS_SQL_STATEMENT"
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "create_jobs",
+      "processingTemplate": "create_jobs",
+      "processingType": "WORKFLOW",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "ALL",
+      "workflowType": "FOR_EACH",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "read_jobs_db_table",
+          "predecessor": "read_jobs_db_table",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "POSTGRESQL",
+          "taskType": "RDBMS_SQL_STATEMENT"
+        }
+      ]
+    }
+  ]
+}

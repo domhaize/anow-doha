@@ -1,0 +1,31 @@
+{
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "COUNT",
+  "highRiskStatisticPeriod": "WEEK",
+  "highRiskThreshold": 5,
+  "owner": "Daniel.Sosinski",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "INTERNAL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AWS_EC2_MANAGE_INST",
+    "Webinar",
+    "DevOps"
+  ],
+  "taskType": "USER_INPUT",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "contentType": "TEXT",
+    "formFields": "[{\"editorType\":\"TEXT\",\"name\":\"AwsDemoUsr\",\"title\":\"IAM USER\",\"required\":true},{\"editorType\":\"LIST\",\"name\":\"image_type\",\"title\":\"image type\",\"optionSource\":\"STATIC_LIST\",\"required\":true,\"listOfValues\":{\"ami-0ba441bdd9e494102\":\"Amazon Linux AMI 2018.03.0\",\"ami-0ec1ba09723e5bfac\":\"Amazon Linux 2 AMI \",\"ami-0badcc5b522737046\":\"Red Hat Enterprise Linux 8\",\"ami-0ca9e27238973cf36\":\"SUSE Linux Enterprise Server 15 SP1 \"}},{\"editorType\":\"LIST\",\"name\":\"instance_type\",\"title\":\"instance type\",\"optionSource\":\"STATIC_LIST\",\"required\":true,\"listOfValues\":{\"t2.micro\":\"vCPU1-Memory1GB\"}},{\"editorType\":\"LIST\",\"name\":\"key_name\",\"title\":\"key name\",\"optionSource\":\"STATIC_LIST\",\"required\":true,\"listOfValues\":{\"DS_awe_linux_key_pair\":\"Main Key Param\"}},{\"editorType\":\"LIST\",\"name\":\"security_group_id\",\"title\":\"security group\",\"optionSource\":\"STATIC_LIST\",\"required\":true,\"listOfValues\":{\"sg-02ce431b96d91a670\":\"DevOPS SG\"}},{\"editorType\":\"LIST\",\"name\":\"subnet_id\",\"title\":\"subnet\",\"optionSource\":\"STATIC_LIST\",\"required\":true,\"listOfValues\":{\"subnet-896788f5\":\"Subnet1\"}},{\"editorType\":\"LIST\",\"name\":\"Life_time\",\"title\":\"Life time\",\"required\":true,\"optionSource\":\"STATIC_LIST\",\"listOfValues\":{\"60\":\"60 Sec\",\"90\":\"90 sec\",\"120\":\"120 sec\",\"240\":\"240 sec\"}},{\"editorType\":\"TEXT\",\"name\":\"Instance_key\",\"title\":\"Unique Instance Key\",\"required\":true},{\"editorType\":\"TEXT\",\"name\":\"Instance_value\",\"title\":\"Instance name\",\"required\":true},{\"editorType\":\"LIST\",\"name\":\"Volume_size\",\"title\":\"Volume size\",\"optionSource\":\"STATIC_LIST\",\"required\":true,\"listOfValues\":{\"5\":\"5 GB\",\"10\":\"10 GB\",\"20\":\"20 GB\"}}]",
+    "notificationGroup": "Administrateurs",
+    "resultLevel": "ROOT",
+    "userMessage": "Please provide the following parameters:",
+    "userMessageNoTitle": "Reset",
+    "userMessageTitle": "Create AWS instance",
+    "userMessageYesTitle": "Submit"
+  }
+}

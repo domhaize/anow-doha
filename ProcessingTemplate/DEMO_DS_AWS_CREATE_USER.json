@@ -1,0 +1,25 @@
+{
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "COUNT",
+  "highRiskStatisticPeriod": "WEEK",
+  "highRiskThreshold": 5,
+  "node": "DS_NODE_LINUX",
+  "owner": "Daniel.Sosinski",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "AWS_EC2_MANAGE_INST",
+    "Webinar",
+    "DevOps"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "script": "aws --profile sosindemr  iam create-user --user-name ${AwsDemoUsr}  --output json\naws --profile sosindemr  iam create-login-profile  --user-name ${AwsDemoUsr} --password ${AwsDemoUsr}${Instance_key} --output json\naws --profile sosindemr  iam add-user-to-group --user-name ${AwsDemoUsr} --group-name sosinsd --output json"
+  }
+}

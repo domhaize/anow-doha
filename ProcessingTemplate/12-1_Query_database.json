@@ -1,0 +1,32 @@
+{
+  "description": "Query Airline database",
+  "endpoint": "postgreSQL_anow",
+  "endpointType": "POSTGRESQL",
+  "folder": "",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-01.postgreSQL",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "POSTGRESQL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Airbus"
+  ],
+  "taskType": "RDBMS_SQL_STATEMENT",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "resultCsvTextQualifier": "",
+    "rowsVariable": "nb_row_sql_select_command",
+    "rowsVariableLevel": "ROOT",
+    "selectResultAction": "ALL_ROWS_AS_JSON_VARIABLE",
+    "selectResultVariable": "Aircraft_SQL_Output",
+    "selectResultVariableLevel": "ROOT",
+    "statement": "SELECT name, processing_type, task_type, duration, exit_code FROM anow.processing\nwhere domain = 'Demo' limit 100;",
+    "statementType": "SELECT"
+  }
+}

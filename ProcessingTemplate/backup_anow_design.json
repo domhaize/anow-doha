@@ -1,0 +1,24 @@
+{
+  "description": "Backup all ANOW definitions in Json format",
+  "folder": "Internal",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "INTERNAL",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "WEEK",
+  "tags": 
+  [
+    "Internal",
+    "maintenance"
+  ],
+  "taskType": "DESIGN_BACKUP",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "backupFilePrefix": "anow_backup_",
+    "backupFolder": "/anow/tmp/backups/"
+  }
+}

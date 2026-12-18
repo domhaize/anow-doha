@@ -1,0 +1,24 @@
+{
+  "description": "Shell File System Usage for ANOW",
+  "folder": "Scripts",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "LB_OS",
+  "owner": "pawel.cul",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "LINUX",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "script"
+  ],
+  "taskType": "SH",
+  "customFieldValues": {
+    "Example_Checkbox": "No"
+  },
+  "processingCommand": {
+    "script": "# node used\necho ${node}\ncase \"${node}\" in\n  \"ivry-agent-01.OS\") vol=\"/dev/mapper/rl_dhcp--10--56--215--202-root\" ;;\n  \"ivry-agent-02.OS\") vol=\"/dev/mapper/rhel_dhcp--10--56--215--201-root\" ;;\n  \"ivry-agent-03.OS\") vol=\"/dev/sda2\" ;;\nesac\n  \n# Change to root directory\ncd /\n\n# Print the current working directory\npwd\n\necho \"# List files and directories in long format, sorted by modification time (oldest first)\"\nls -ltr\n\necho \"# Display disk usage of the root partition\"\ndf -h\n\necho \"# Show system memory usage\"\nfree -h\n\necho \"# Display system uptime\"\nuptime\n\necho \"# Show CPU load averages\"\ncat /proc/loadavg\n\necho \"# List the top 10 largest files in the user's home directory\"\nfind $HOME -type f -exec ls -lh {} + | sort -k5 -rh | head -10\n\n# Get disk usage percentage for the root partition\noutput=$(df -h | grep $vol | awk '{print $5}')\nusep=$(echo $output | cut -d'%' -f1)\n\necho \"# Final Variable Output\"\necho \"ANOWVAR:ROOT.Current_Disk_Space_Used=${usep}\"\necho ANOWVAR:ROOT.message=Disk usage @ ${usep}%\n"
+  }
+}

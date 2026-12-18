@@ -1,0 +1,155 @@
+{
+  "autoArchive": true,
+  "description": "Daily ANOW Maintenance Workflow",
+  "folder": "4fbde5ce-f1e2-4a7d-9caf-2ce98ebe0805",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "doha",
+  "passActionsToChildren": true,
+  "passResourceDependenciesToChildren": true,
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "APP_IT",
+    "maintenance",
+    "Internal"
+  ],
+  "workflowType": "STANDARD",
+  "customFieldValues": {
+    "Example_Checkbox": "No"
+  },
+  "layoutSettings": {
+    "allFacesAnchors": false,
+    "continuousAnchors": false,
+    "layoutAxis": "horizontal",
+    "layoutPaddingX": 30,
+    "layoutPaddingY": 30,
+    "layoutType": "HIERARCHY",
+    "nodeWidth": 220,
+    "primaryConnectorType": "Orthogonal",
+    "secondaryConnectorType": "Bezier"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "SET_STATUS_CODE",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "restartType": "RESTART_FROM_BEGINNING",
+        "statusCode": "Daily ANOW Maintenance Successful"
+      }
+    }
+  ],
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "IT_Archive_processing_items",
+      "processingTemplate": "IT_Archive_processing_items",
+      "processingType": "TASK",
+      "serverNodeType": "INTERNAL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "ARCHIVE_INTERVAL"
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "IT_Archive_Cleanup",
+      "processingTemplate": "IT_Archive_Cleanup",
+      "processingType": "TASK",
+      "serverNodeType": "INTERNAL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "ARCHIVE_CLEANUP",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "IT_Archive_processing_items",
+          "predecessor": "IT_Archive_processing_items",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "INTERNAL",
+          "taskType": "ARCHIVE_INTERVAL"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "IT_Delete_Inactive_Users",
+      "processingTemplate": "IT_Delete_Inactive_Users",
+      "processingType": "TASK",
+      "serverNodeType": "INTERNAL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "DELETE_INACTIVE_USERS",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "IT_Archive_Cleanup",
+          "predecessor": "IT_Archive_Cleanup",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "INTERNAL",
+          "taskType": "ARCHIVE_CLEANUP"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "IT_Rabbit_MQ_SSL_Certificate_Check",
+      "processingTemplate": "IT_Rabbit_MQ_SSL_Certificate_Check",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "IT_Archive_Cleanup",
+          "predecessor": "IT_Archive_Cleanup",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "INTERNAL",
+          "taskType": "ARCHIVE_CLEANUP"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "IT_Recalculate_Statistics",
+      "processingTemplate": "IT_Recalculate_Statistics",
+      "processingType": "TASK",
+      "serverNodeType": "INTERNAL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "RECALCULATE_STATISTICS",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "IT_Archive_Cleanup",
+          "predecessor": "IT_Archive_Cleanup",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "INTERNAL",
+          "taskType": "ARCHIVE_CLEANUP"
+        }
+      ]
+    }
+  ]
+}

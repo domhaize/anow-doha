@@ -1,0 +1,68 @@
+{
+  "description": "Python Script Strong PW Generator",
+  "folder": "Scripts",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-04.OS",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "WINDOWS",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "script"
+  ],
+  "taskType": "PYTHON",
+  "customFieldValues": {
+    "Example_Checkbox": "No"
+  },
+  "processingCommand": {
+    "script": "import random\nimport string\n\ndef generate_password(length=12):\n    characters = string.ascii_letters + string.digits + string.punctuation\n    return ''.join(random.choice(characters) for _ in range(length))\n\npassword = generate_password()\n#print(password)\nprint(f\"pw:{password}\")"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "NOTIFY_GROUP",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "attachLogFile": true,
+        "notificationGroup": "Administrateurs",
+        "notificationMessageTemplate": "Process_abort"
+      }
+    },
+    {
+      "processingActionType": "PROCESSING_RUN_NOW",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "includeContextVariables": true,
+        "includeTags": true,
+        "processingTemplate": "ServiceNow_Create_Incident",
+        "timestampSelector": "SAME"
+      }
+    }
+  ],
+  "designParameters": 
+  [
+    {
+      "editorType": "OUTPUT",
+      "name": "Password",
+      "outputFormat": "TEXT",
+      "title": "Generated Password",
+      "outputDefinition": {
+        "linePattern": "pw:",
+        "linePatternOperator": "CONTAINS",
+        "outputLevel": "ROOT",
+        "valueEndLength": 12,
+        "valueEndOperator": "LINE_END",
+        "valueEndPosition": 532,
+        "valueStartOperator": "END_OF_PATTERN",
+        "valueStartPosition": 520,
+        "valueStartSubstring": ".cmd"
+      }
+    }
+  ]
+}

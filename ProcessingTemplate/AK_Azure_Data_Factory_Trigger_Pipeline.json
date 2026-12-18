@@ -1,0 +1,41 @@
+{
+  "endpoint": "adke_Azure_Data_Factory_Lake_credentials",
+  "endpointType": "AZURE",
+  "folder": "Pearson",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "local_cloud_Azure_node",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "AZURE",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "custom"
+  ],
+  "taskType": "AZURE_DATA_FACTORY_TRIGGER",
+  "customFieldValues": {
+    "Example_Checkbox": "No"
+  },
+  "processingCommand": {
+    "dataFactoryName": "AK-CC-DataFactory",
+    "resourceGroupName": "rg",
+    "triggerName": "CC_Pipeline"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "FORCE_COMPLETED",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_READY",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "operator": "",
+        "restartType": "RESTART_FROM_BEGINNING"
+      }
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "calendar": "Weekly_Processing_Window",
+  "description": "Simple Orchestration Workflow",
+  "folder": "DevOps",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "owner": "adam.keeling",
+  "priority": "0",
+  "processingType": "WORKFLOW",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "Demo"
+  ],
+  "title": "Simple - Data & Process Orchestration",
+  "workflowType": "STANDARD",
+  "workspace": "AK_DEMO_General_Examples",
+  "customFieldValues": {
+    "Example_Checkbox": "No"
+  },
+  "layoutSettings": {
+    "allFacesAnchors": false,
+    "continuousAnchors": false,
+    "layoutAxis": "horizontal",
+    "layoutPaddingX": 30,
+    "layoutPaddingY": 30,
+    "layoutType": "HIERARCHY",
+    "nodeWidth": 220,
+    "primaryConnectorType": "Orthogonal",
+    "secondaryConnectorType": "Bezier"
+  },
+  "actions": 
+  [
+    {
+      "processingActionType": "PROCESSING_RUN_NOW",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "includeContextVariables": true,
+        "processingTemplate": "AK_JIRA_Open_Issue",
+        "timestampSelector": "SAME"
+      }
+    },
+    {
+      "processingActionType": "SET_STATUS_CODE",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_COMPLETED",
+      "processingCommand": {
+        "actionTargetType": "SELF",
+        "keepForcedStatus": true,
+        "restartType": "RESTART_FROM_BEGINNING",
+        "statusCode": "Process Orchestration Ended Successfully"
+      }
+    },
+    {
+      "processingActionType": "NOTIFY_GROUP",
+      "processingEventCategory": "PROCESSING",
+      "processingEventType": "PROCESSING_FAILED",
+      "processingCommand": {
+        "attachLogFile": true,
+        "confirmationRequired": true,
+        "confirmationTimeLimit": 1800000,
+        "notificationGroup": "EC2_FR_Administrators",
+        "notificationMessageTemplate": "AGENT_Build_Complete_Notif"
+      }
+    }
+  ],
+  "dependencies": 
+  [
+    {
+      "dependencyType": "RESOURCE",
+      "name": "signal_ETL",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "signal_ETL",
+      "resourceType": "BINARY_SEMAPHORE",
+      "semaphoreState": "ON",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "RESOURCE",
+      "name": "window_OS_Maintenance",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "window_OS_Maintenance",
+      "resourceType": "TIME_SEMAPHORE",
+      "semaphoreState": "OFF",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "RESOURCE",
+      "name": "file_Prefix",
+      "parent": "ef09b26c-f661-40c5-8f8c-a99edb740fe7",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "file_Prefix",
+      "resourceType": "VARIABLE",
+      "value": "",
+      "valueOperator": "IS_NOT_NULL",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "RESOURCE",
+      "name": "ServiceNow_Incident_Event",
+      "parent": "ef09b26c-f661-40c5-8f8c-a99edb740fe7",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "resource": "ServiceNow_Incident_Event",
+      "resourceType": "EVENT",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "AND",
+      "groupId": "ef120e80-3338-4ae6-957d-5006d61b7287",
+      "name": "AND",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "workflowType": "STANDARD"
+    },
+    {
+      "dependencyType": "OR",
+      "groupId": "ef09b26c-f661-40c5-8f8c-a99edb740fe7",
+      "name": "OR",
+      "processingStatus": "COMPLETED",
+      "processingType": "WORKFLOW",
+      "workflowType": "STANDARD"
+    }
+  ],
+  "items": 
+  [
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "GET_Processing_Status_API",
+      "processingTemplate": "GET_Processing_Status_API",
+      "processingType": "TASK",
+      "serverNodeType": "REST_WEB_SERVICE",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "REST_WEB_SERVICE_CALL",
+      "templateParameters": {
+        "ak_token": "eyJhbGciOiJIUzI1NiJ9.eyJwcmluY2lwYWwiOiJINHNJQUFBQUFBQUFBSldUdlc4VE1SakczNFNXSUZBRjVVdGlBREdFRFM0bEtSS1FLV21UcXZUSXBRMWhDQktWNDNPQ1c1L3QrSHpOUlFqSXhvakVoNFFFTXhQL0NXSmdZR1JDUWl4bFJXTENUa0l1c0ZSNE9jbnY2OS96dkIvM2ZoL21Rd1ZYc0FnY3lqdVVVMDE4cEpHRHVPZzdJY0dSb25yZ05BaHVoa1N0RW8wb0M5OE52ejVaZVBuOVd4cFNMbVNRcERhbTRaUzdnL1pRamlIZXpaV0ZZQVR4WXF5ZzBGWDJrU05aMUtYY0NhV2l2RHNsUithcFA4WTZhNk5FQzRQeFNZMFUwdFRYY0hJRzdyVjNDTmFXblJlcU95RjJGQXBJWDZqZHhEVVdpdndsa0tEVE45T1FhY0Vpd2xoRVhOY0VyOFNTS3VLMzRFUnk1d3E4YTYvT1lCTWhYRlBFd3RuVURPR296WWp2d2pFVTZRZkNxRklTYWpnK05odHB5bklOb29zdUhKRW9ESTI3ZnlwcGFHdmR4cTFOYmlyb3dXTTRITXVVT1dZdWwyeXFZem5PaW1ETVZFMEZEN05OSGdpZmRxZ1ZOL3poK2VlZm5yMFpOdE1BcGllWEQzNlQzSjhydy9ERC9aOFhSbzFPWVExblo2d25hY1ZZR2plTENmbU9JbGI1eSt2NmkxZjdUKzhkTXNvMm8vci84OGlXSnAwYnJJaEFJb1cwbUptUndmYm43Q1lZZVBsZytKOHBtSTJsZ1dURWJCUTNDejJWU01DbTNEbGxkblRTYncwTFc1NWIyYTU1Mi9iYmlEV3NQbXhqTlpENlVUYVBzbGZ6V1Z3ZnJKTmxtVk5MdFVJaHhxMXJ2VXJWODd3YnVCN1hOZDY0WHJ0MSsyNWhxN3E4MU1BeEk2Nnp1VmxiNjJrNFd0cEFma0I1cWI1dXRVNVArMmdYd0puOEp4OHZxdUhudDc5K0dGOHRtTjlETENKbUIzNERld1hOZ3AwREFBQT0iLCJzdWIiOiJBS2FkbWluQVBJIiwicm9sZXMiOlsiUk9MRV9OT19ST0xFUyJdLCJpc3MiOiJBTk9XOjplNTYyNmI0OC04OWRmLTQ3ZTEtOGM2Ny1kYTRiZTU0ODU1MmIiLCJleHAiOjE3NTkxODMxOTksImlhdCI6MTc0MTc5NDMwOX0.H9aYqCsBgXs0fLwIHns05853fM8DwFx7If3AV7SAbb8"
+      },
+      "actions": 
+      [
+        {
+          "processingActionType": "SET_STATUS_CODE",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_COMPLETED",
+          "processingCommand": {
+            "actionTargetType": "SELF",
+            "keepForcedStatus": true,
+            "restartType": "RESTART_FROM_BEGINNING",
+            "statusCode": "1"
+          }
+        },
+        {
+          "processingActionType": "SET_STATUS_CODE",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_FAILED",
+          "processingCommand": {
+            "actionTargetType": "SELF",
+            "keepForcedStatus": true,
+            "operator": "",
+            "restartType": "RESTART_FROM_BEGINNING",
+            "statusCode": "2"
+          }
+        },
+        {
+          "processingActionType": "SKIP_ON",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_LOADED",
+          "condition": {
+            "criteria": 
+            [
+              {
+                "fieldName": "id",
+                "operator": "IS_NOT_NULL",
+                "value": null
+              }
+            ],
+            "operator": "AND"
+          },
+          "processingCommand": {
+            "actionTargetType": "SELF",
+            "keepForcedStatus": true,
+            "restartType": "RESTART_FROM_BEGINNING"
+          }
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_Linux_File_System_Usage",
+      "processingTemplate": "AK_Linux_File_System_Usage",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "GET_Processing_Status_API",
+          "predecessor": "GET_Processing_Status_API",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "REST_WEB_SERVICE",
+          "taskType": "REST_WEB_SERVICE_CALL"
+        }
+      ]
+    },
+    {
+      "description": "Shell Task Example 01",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_Shell_Task_Systems_Check_01",
+      "priority": "0",
+      "processingTemplate": "AK_Shell_Task_Systems_Check_01",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH",
+      "weight": "1",
+      "actions": 
+      [
+        {
+          "processingActionType": "PROCESSING_REGISTER_STATE",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_STARTED",
+          "processingCommand": {
+            "processingStatus": "EXECUTING",
+            "processingTemplate": "TEST_Context_VAR",
+            "timestampSelector": "SAME"
+          }
+        }
+      ],
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Linux_File_System_Usage",
+          "predecessor": "AK_Linux_File_System_Usage",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "description": "Shell Task Example 02",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_Shell_Task_Systems_Check_02",
+      "priority": "0",
+      "processingTemplate": "AK_Shell_Task_Systems_Check_02",
+      "processingType": "TASK",
+      "serverNodeType": "LINUX",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "SH",
+      "weight": "1",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Linux_File_System_Usage",
+          "predecessor": "AK_Linux_File_System_Usage",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_Python_PW_Generation",
+      "processingTemplate": "AK_Python_PW_Generation",
+      "processingType": "TASK",
+      "serverNodeType": "WINDOWS",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "PYTHON",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Shell_Task_Systems_Check_01",
+          "predecessor": "AK_Shell_Task_Systems_Check_01",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        },
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Shell_Task_Systems_Check_02",
+          "predecessor": "AK_Shell_Task_Systems_Check_02",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "LINUX",
+          "taskType": "SH"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_Azure_Data_Factory_Trigger_Pipeline",
+      "processingTemplate": "AK_Azure_Data_Factory_Trigger_Pipeline",
+      "processingType": "TASK",
+      "serverNodeType": "AZURE",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "AZURE_DATA_FACTORY_TRIGGER",
+      "actions": 
+      [
+        {
+          "processingActionType": "SET_STATUS_CODE",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_COMPLETED",
+          "processingCommand": {
+            "actionTargetType": "SELF",
+            "keepForcedStatus": true,
+            "restartType": "RESTART_FROM_BEGINNING",
+            "statusCode": "Processed Payload \"${ak_cloudflare_account_ID}\""
+          }
+        }
+      ],
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Python_PW_Generation",
+          "predecessor": "AK_Python_PW_Generation",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "WINDOWS",
+          "taskType": "PYTHON"
+        }
+      ]
+    },
+    {
+      "description": "Powershell Task Example 01",
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_PowerShell_Task_Check_01",
+      "priority": "0",
+      "processingTemplate": "AK_PowerShell_Task_Check_01",
+      "processingType": "TASK",
+      "serverNodeType": "WINDOWS",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "POWERSHELL",
+      "weight": "1",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Python_PW_Generation",
+          "predecessor": "AK_Python_PW_Generation",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "WINDOWS",
+          "taskType": "PYTHON"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "AK_FT_Sensor_Detect_Files_Domain",
+      "processingTemplate": "AK_FT_Sensor_Detect_Files_Domain",
+      "processingType": "SERVICE",
+      "sensorType": "FILE_SENSOR",
+      "serverNodeType": "FILE_MANAGER",
+      "serviceType": "SENSOR",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "actions": 
+      [
+        {
+          "processingActionType": "SET_STATUS_CODE",
+          "processingEventCategory": "PROCESSING",
+          "processingEventType": "PROCESSING_COMPLETED",
+          "condition": {
+            "criteria": 
+            [
+              {
+                "fieldName": "${processedFilesCount}",
+                "operator": "GT_NUM",
+                "value": "0"
+              }
+            ],
+            "operator": "AND"
+          },
+          "processingCommand": {
+            "actionTargetType": "SELF",
+            "keepForcedStatus": true,
+            "operator": "",
+            "restartType": "RESTART_FROM_BEGINNING",
+            "statusCode": "Found ${processedFilesCount} Files"
+          }
+        }
+      ],
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_PowerShell_Task_Check_01",
+          "predecessor": "AK_PowerShell_Task_Check_01",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "WINDOWS",
+          "taskType": "POWERSHELL"
+        }
+      ]
+    },
+    {
+      "highRiskStatisticMethod": "PERCENT",
+      "highRiskStatisticPeriod": "MONTH",
+      "name": "sql_Output_File_Query",
+      "processingTemplate": "sql_Output_File_Query",
+      "processingType": "TASK",
+      "serverNodeType": "POSTGRESQL",
+      "statisticMethod": "AVERAGE",
+      "statisticPeriod": "MONTH",
+      "taskType": "RDBMS_SQL_STATEMENT",
+      "dependencies": 
+      [
+        {
+          "dependencyType": "PREDECESSOR",
+          "name": "AK_Azure_Data_Factory_Trigger_Pipeline",
+          "predecessor": "AK_Azure_Data_Factory_Trigger_Pipeline",
+          "processingStatus": "COMPLETED",
+          "processingType": "TASK",
+          "serverNodeType": "AZURE",
+          "taskType": "AZURE_DATA_FACTORY_TRIGGER"
+        }
+      ]
+    }
+  ]
+}

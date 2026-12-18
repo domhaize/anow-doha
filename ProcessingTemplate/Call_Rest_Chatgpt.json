@@ -1,0 +1,44 @@
+{
+  "description": "CALL ChatGPT using REST API",
+  "endpoint": "CHATGPT_endpoint",
+  "endpointType": "REST_WEB_SERVICE",
+  "folder": "RestAPI",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-02.REST_API",
+  "owner": "robert.schausberger",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "REST_WEB_SERVICE",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "MONTH",
+  "tags": 
+  [
+    "API",
+    "AI"
+  ],
+  "taskType": "REST_WEB_SERVICE_CALL",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "body": "{\n    \"model\": \"gpt-5-nano\",\n    \"input\": \"${ERROR_TEXT}\"\n  }",
+    "headers": "Content-Type=application/json\nAuthorization=Bearer ${chatgpt_api_token}",
+    "method": "POST",
+    "resultVariableLevel": "SELF",
+    "saveResponseBody": true,
+    "saveResponseHeaders": true
+  },
+  "designParameters": 
+  [
+    {
+      "editorType": "OUTPUT",
+      "name": "GPT_TEXT",
+      "outputFormat": "JSON",
+      "title": "GPT_TEXT",
+      "outputDefinition": {
+        "dataPath": "$.output[1].content[0].text",
+        "outputLevel": "PARENT"
+      }
+    }
+  ]
+}

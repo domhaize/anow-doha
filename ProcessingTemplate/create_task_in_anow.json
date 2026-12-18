@@ -1,0 +1,29 @@
+{
+  "endpoint": "REST-API-Anow-Ivry",
+  "endpointType": "REST_WEB_SERVICE",
+  "folder": "c6394f05-7624-485d-83ce-7fad53f8eeb7",
+  "highRiskStatisticMethod": "PERCENT",
+  "highRiskStatisticPeriod": "MONTH",
+  "node": "ivry-agent-02.REST_API",
+  "owner": "doha",
+  "priority": "0",
+  "processingType": "TASK",
+  "serverNodeType": "REST_WEB_SERVICE",
+  "statisticMethod": "AVERAGE",
+  "statisticPeriod": "ALL",
+  "tags": 
+  [
+    "Internal",
+    "API"
+  ],
+  "taskType": "REST_WEB_SERVICE_CALL",
+  "customFieldValues": {
+  },
+  "processingCommand": {
+    "headers": "Authorization=Bearer ${api_token_anow_srv}",
+    "method": "POST",
+    "parameters": "id=${jobname}\ntags=Demo\ndomain=Demo\nnode=${job_node}\nserverNodeType=LINUX\nprocessingType=TASK\ntaskType=SH\nprocessingCommand={\"script\":\"${job_command}\"}\n",
+    "resultVariableLevel": "SELF",
+    "url": "/processingTemplate/create"
+  }
+}
