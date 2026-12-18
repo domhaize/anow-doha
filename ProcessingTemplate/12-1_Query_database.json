@@ -2,7 +2,6 @@
   "description": "Query Airline database",
   "endpoint": "postgreSQL_anow",
   "endpointType": "POSTGRESQL",
-  "folder": "",
   "highRiskStatisticMethod": "PERCENT",
   "highRiskStatisticPeriod": "MONTH",
   "node": "ivry-agent-01.postgreSQL",

@@ -1,6 +1,5 @@
 {
   "description": "Daily ANOW Maintenance Workflow",
-  "folder": "",
   "highRiskStatisticMethod": "PERCENT",
   "highRiskStatisticPeriod": "MONTH",
   "owner": "doha",
